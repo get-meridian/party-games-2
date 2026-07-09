@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import confetti from "canvas-confetti";
 import { GAMES } from "@/games/catalog";
 import { makeRoomCode } from "@/lib/code";
 
@@ -18,6 +19,28 @@ export default function Home() {
     e.preventDefault();
     const code = joinCode.trim().toUpperCase();
     if (code.length >= 3) router.push(`/room/${code}`);
+  }
+
+  function shootConfetti() {
+    const neonColors = [
+      "#ff00ff", // magenta
+      "#00ffff", // cyan
+      "#ff6600", // orange
+      "#00ff00", // lime
+      "#ff0099", // hot pink
+      "#ffff00", // yellow
+      "#7700ff", // violet
+      "#00ff99", // teal
+    ];
+
+    const shared = { colors: neonColors, gravity: 0.85, scalar: 1.2 };
+
+    // Left cannon
+    confetti({ ...shared, particleCount: 90, angle: 60, spread: 70, origin: { x: 0, y: 1 } });
+    // Right cannon
+    confetti({ ...shared, particleCount: 90, angle: 120, spread: 70, origin: { x: 1, y: 1 } });
+    // Centre burst
+    confetti({ ...shared, particleCount: 70, angle: 90, spread: 110, origin: { x: 0.5, y: 1 } });
   }
 
   return (
@@ -87,8 +110,17 @@ export default function Home() {
         })}
       </div>
 
-      <footer className="mt-16 text-center text-sm text-violet-100/30">
+      <footer className="mt-16 flex flex-col items-center gap-4 text-center text-sm text-violet-100/30">
         An open-source real-time multiplayer games starter
+
+        <button
+          onClick={shootConfetti}
+          className="group relative inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3 text-base font-bold text-violet-100 transition hover:-translate-y-1 hover:border-violet-400/40 hover:bg-white/10 active:scale-95"
+        >
+          <span className="text-xl transition-transform group-hover:rotate-12">🎊</span>
+          Shoot Confetti
+          <span className="text-xl transition-transform group-hover:-rotate-12">🎉</span>
+        </button>
       </footer>
 
       <div className="fixed top-4 right-4 flex gap-2 z-50">
