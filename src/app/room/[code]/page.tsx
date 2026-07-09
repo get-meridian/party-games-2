@@ -76,23 +76,30 @@ export default function RoomPage({ params }: { params: { code: string } }) {
   // --- Name gate ---------------------------------------------------------
   if (!name) {
     return (
-      <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6">
-        <h1 className="mb-2 text-center text-3xl font-black">Join room {code}</h1>
-        <p className="mb-6 text-center text-violet-100/60">What should we call you?</p>
-        <form onSubmit={submitName} className="flex gap-2">
-          <input
-            autoFocus
-            value={nameInput}
-            onChange={(e) => setNameInput(e.target.value)}
-            placeholder="Your name"
-            maxLength={24}
-            className="flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-lg outline-none focus:border-violet-400/50 focus:bg-white/10"
-          />
-          <button className="rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 px-6 py-3 font-bold">
-            Go
-          </button>
-        </form>
-        <Link href="/" className="mt-6 text-center text-sm text-violet-100/40 hover:text-violet-100/70">
+      <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-6 py-12">
+        <div className="rounded-2xl border border-white/10 bg-white/5 px-8 py-10 shadow-xl">
+          <h1 className="mb-2 text-center text-3xl font-black">
+            Join room <span className="font-mono text-violet-300">{code}</span>
+          </h1>
+          <p className="mb-8 text-center text-violet-100/60">What should we call you?</p>
+          <form onSubmit={submitName} className="flex gap-2">
+            <input
+              autoFocus
+              value={nameInput}
+              onChange={(e) => setNameInput(e.target.value)}
+              placeholder="Your name"
+              maxLength={24}
+              className="flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-lg outline-none ring-1 ring-transparent transition focus:border-violet-400/50 focus:bg-white/10 focus:ring-violet-500/20"
+            />
+            <button
+              type="submit"
+              className="rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 px-6 py-3 font-bold transition hover:opacity-90 active:scale-95"
+            >
+              Go
+            </button>
+          </form>
+        </div>
+        <Link href="/" className="mt-6 text-center text-sm text-violet-100/40 transition-colors hover:text-violet-100/70">
           ← back to all games
         </Link>
       </main>
@@ -123,7 +130,7 @@ export default function RoomPage({ params }: { params: { code: string } }) {
     <main className="mx-auto max-w-4xl px-6 py-8">
       <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <Link href="/" className="text-sm text-violet-100/40 hover:text-violet-100/70">
+          <Link href="/" className="text-sm text-violet-100/40 transition-colors hover:text-violet-100/70">
             ← Party Games
           </Link>
           <h1 className="mt-1 flex items-center gap-2 text-2xl font-black">
@@ -132,12 +139,14 @@ export default function RoomPage({ params }: { params: { code: string } }) {
         </div>
         <button
           onClick={copyLink}
-          className="rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-left transition hover:bg-white/10"
+          className="rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-left transition hover:border-violet-400/30 hover:bg-white/10 active:scale-95"
         >
           <div className="text-xs uppercase tracking-wide text-violet-100/40">
-            {copied ? "Copied!" : "Room code · tap to share"}
+            {copied ? "✓ Copied!" : "Room code · tap to share"}
           </div>
-          <div className="font-mono text-xl font-bold tracking-[0.3em]">{code}</div>
+          <div className={`font-mono text-xl font-bold tracking-[0.3em] transition-colors ${copied ? "text-violet-300" : ""}`}>
+            {code}
+          </div>
         </button>
       </header>
 
@@ -163,12 +172,19 @@ export default function RoomPage({ params }: { params: { code: string } }) {
             {state?.members.map((m) => (
               <li
                 key={m.id}
-                className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm"
+                className={`rounded-lg border px-3 py-2 text-sm transition ${
+                  m.id === me?.id
+                    ? "border-violet-400/30 bg-violet-400/10"
+                    : "border-white/10 bg-white/5"
+                }`}
               >
-                {m.name}
-                {m.id === me?.id && (
-                  <span className="ml-1.5 text-xs text-violet-300/70">(you)</span>
-                )}
+                <span className="flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400/80" />
+                  {m.name}
+                  {m.id === me?.id && (
+                    <span className="text-xs text-violet-300">(you)</span>
+                  )}
+                </span>
               </li>
             ))}
           </ul>

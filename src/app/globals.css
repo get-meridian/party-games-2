@@ -25,3 +25,22 @@ body {
 * {
   box-sizing: border-box;
 }
+
+::selection {
+  background: rgba(124, 92, 255, 0.35);
+  color: #f5f3ff;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 92, 255, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 92, 255, 0.45);
+}

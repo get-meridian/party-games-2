@@ -16,10 +16,15 @@ const config: Config = {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-6px)" },
         },
+        "slide-up": {
+          "0%": { transform: "translateY(10px)", opacity: "0" },
+          "100%": { transform: "translateY(0)", opacity: "1" },
+        },
       },
       animation: {
         "pop-in": "pop-in 0.25s ease-out",
         float: "float 4s ease-in-out infinite",
+        "slide-up": "slide-up 0.35s ease-out",
       },
     },
   },

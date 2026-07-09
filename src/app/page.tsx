@@ -41,11 +41,11 @@ export default function Home() {
           onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
           placeholder="Got a room code?"
           maxLength={6}
-          className="flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-center font-mono text-lg tracking-widest outline-none transition focus:border-violet-400/50 focus:bg-white/10"
+          className="flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-center font-mono text-lg tracking-widest outline-none ring-1 ring-transparent transition focus:border-violet-400/50 focus:bg-white/10 focus:ring-violet-500/20"
         />
         <button
           type="submit"
-          className="rounded-xl bg-white/10 px-5 py-3 font-semibold transition hover:bg-white/20"
+          className="rounded-xl bg-violet-600 px-5 py-3 font-semibold transition hover:bg-violet-500 active:scale-95"
         >
           Join
         </button>
@@ -59,25 +59,25 @@ export default function Home() {
               key={game.id}
               disabled={!live}
               onClick={() => live && startGame(game.id)}
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6 text-left transition enabled:hover:-translate-y-1 enabled:hover:border-white/20 enabled:hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
+              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6 text-left transition enabled:hover:-translate-y-1 enabled:hover:border-white/20 enabled:hover:bg-white/10 enabled:hover:shadow-xl enabled:hover:shadow-violet-900/20 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <div
-                className="absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-30 blur-2xl transition group-enabled:group-hover:opacity-60"
+                className="absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-20 blur-2xl transition-all group-enabled:group-hover:scale-125 group-enabled:group-hover:opacity-50"
                 style={{ background: game.accent }}
               />
               <div className="mb-4 text-4xl">{game.emoji}</div>
               <h2 className="mb-1 text-xl font-bold">{game.name}</h2>
               <p className="mb-4 text-sm text-violet-100/60">{game.blurb}</p>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-violet-100/40">
+                <span className="text-violet-100/50">
                   {game.minPlayers}+ players
                 </span>
                 {live ? (
-                  <span className="font-semibold text-violet-300 transition group-hover:translate-x-0.5">
+                  <span className="font-semibold text-violet-300 transition-all group-hover:translate-x-1 group-hover:text-fuchsia-300">
                     Start →
                   </span>
                 ) : (
-                  <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-violet-100/50">
+                  <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs text-violet-100/40">
                     Coming soon
                   </span>
                 )}
@@ -87,7 +87,7 @@ export default function Home() {
         })}
       </div>
 
-      <footer className="mt-16 text-center text-sm text-violet-100/30">
+      <footer className="mt-20 text-center text-sm text-violet-100/30">
         An open-source real-time multiplayer games starter
       </footer>
 
